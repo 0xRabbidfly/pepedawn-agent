@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-11-27",
+ "fetchedAt": "2026-11-28",
  "artists": [
   {
    "name": "0010",
@@ -2504,6 +2504,12 @@
   {
    "name": "STVDIO NOUVEAU",
    "slug": "stvdio-nouveau",
+   "aliases": [],
+   "hasProfile": false
+  },
+  {
+   "name": "Subterranean",
+   "slug": "subterranean",
    "aliases": [],
    "hasProfile": false
   },
