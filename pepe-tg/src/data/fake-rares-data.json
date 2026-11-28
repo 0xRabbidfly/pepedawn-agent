@@ -21458,5 +21458,35 @@
     "issues": [
       "from_directory"
     ]
+  },
+  {
+    "asset": "TOPFLOORPEPE",
+    "series": 18,
+    "card": 43,
+    "ext": "jpg",
+    "artist": "Subterranean",
+    "artistSlug": null,
+    "supply": null,
+    "issuance": "March 2026",
+    "imageUri": "https://raw.githubusercontent.com/fakerares/cdn/refs/heads/main/cards/18/43_TOPFLOORPEPE.jpg",
+    "issues": [
+      "scraping_error",
+      "no_artist",
+      "no_supply",
+      "no_issuance"
+    ],
+    "issuanceCount": 69,
+    "release": {
+      "date": "2026-03-15",
+      "block": 940710,
+      "txHash": "c5d9325800063dd5000fe5c2e86ed3cf4fb51f78cd1b983cd6222a688daed922",
+      "issuer": "1AV3hDLsr7hLBkv9eWvFvsFNTCCNww9eAo"
+    },
+    "directory": {
+      "image": "https://raw.githubusercontent.com/fakerares/cdn/refs/heads/main/cards/18/43_TOPFLOORPEPE.jpg",
+      "small": "https://raw.githubusercontent.com/fakerares/cdn/refs/heads/main/optimized/18/43_TOPFLOORPEPE.webp",
+      "video": null,
+      "url": "https://xcp.io/asset/TOPFLOORPEPE"
+    }
   }
 ]
