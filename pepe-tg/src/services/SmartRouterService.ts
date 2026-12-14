@@ -34,7 +34,7 @@ import {
   asksAttributionOfAnUnnamedCard,
   pepedawnMeansTheCard,
 } from '../utils/cardQueries';
-import { matchForConversation, markUsed } from '../utils/xHarvest';
+import { matchForConversation, markUsed, xHarvestOn } from '../utils/xHarvest';
 import { recordTurn, recentTurns } from '../conversation/shadow';
 import { recallForSpeaker, settleRecall } from '../conversation/socialMemoryRuntime';
 import { anniversaryContext, anniversaryFact } from '../conversation/anniversaryRuntime';
@@ -1051,7 +1051,7 @@ export class SmartRouterService extends Service {
    * the index alone.
    */
   private weaveableXPost(userText: string, roomId: string, hasKnownFact: boolean) {
-    if (hasKnownFact) return null;
+    if (hasKnownFact || !xHarvestOn()) return null;
     const last = this.lastXWeaveAt.get(roomId);
     const now = Date.now();
     if (last !== undefined && now - last < SmartRouterService.X_WEAVE_COOLDOWN_MS) return null;

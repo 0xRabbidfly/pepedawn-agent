@@ -5,6 +5,22 @@ All notable changes to PEPEDAWN will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.28.2] - 2026-12-14
+
+### Changed
+
+- **X is paused, and `X_HARVEST_ENABLED` now switches off all of it.** The
+  owner, 14 December: *"pause all x integration in the app"*. The flag
+  already stopped the paid xAI harvest and the X post volunteered into a
+  quiet room, but two paths read the harvest store without asking it: the
+  post woven into a chat reply, and the digest answering "what are people
+  saying on X?". Both would have kept quoting an ever-staler store. All
+  four now read the same switch (`xHarvestOn()`), and production runs with
+  it set to `false`. The store is left on disk; `true` and a restart
+  resume where it stopped. Quiet-room openers are unaffected, and an
+  X-activity question now gets the ordinary reply. The artist spotlight's
+  link to an artist's X profile stays: it is a link, not a call to X.
+
 ## [5.28.1] - 2026-11-07
 
 ### Security

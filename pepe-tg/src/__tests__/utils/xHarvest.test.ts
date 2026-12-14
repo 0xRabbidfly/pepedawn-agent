@@ -6,7 +6,7 @@
  * the scorer's job is to keep the ~20 that carry news and drop the rest, so the
  * fixtures here are verbatim examples of both.
  */
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { join } from 'path';
 import { tmpdir } from 'os';
 import { rmSync } from 'fs';
@@ -16,7 +16,7 @@ import {
   markVolunteered, allPosts, _resetCache,
   lastHarvestAt, recordHarvestRun, HARVEST_QUERIES, harvestQueries, mustFollow, isMustFollow, searchWindow, xSearchTool,
   isXActivityQuestion, buildDigest, formatDigestForTelegram, volunteerLead,
-  DEFAULT_HARVEST_CONFIG, type HarvestedPost,
+  DEFAULT_HARVEST_CONFIG, xHarvestOn, type HarvestedPost,
 } from '../../utils/xHarvest';
 
 const STORE = join(tmpdir(), `x-harvest-test-${process.pid}.json`);
@@ -532,6 +532,19 @@ describe('a harvested post is woven into the reply, not dropped under it', () =>
    */
   const fresh = () => Date.now() - DAY;
 
+  let savedSwitch: string | undefined;
+  beforeEach(() => { savedSwitch = process.env.X_HARVEST_ENABLED; process.env.X_HARVEST_ENABLED = 'true'; });
+  afterEach(() => {
+    if (savedSwitch === undefined) delete process.env.X_HARVEST_ENABLED; else process.env.X_HARVEST_ENABLED = savedSwitch;
+  });
+
+  it('offers nothing while X is switched off', async () => {
+    const router = await makeRouter();
+    mergePosts([post({ id: 'x', cards: ['FAKEHAIRPEP'], text: 'GM FAKEHAIRPEP is underrated', postedAt: fresh() })], Date.now());
+    process.env.X_HARVEST_ENABLED = 'false';
+    expect(router.weaveableXPost('what do you make of FAKEHAIRPEP', 'room', false)).toBeNull();
+  });
+
   it('offers nothing when the card index already answered exactly', async () => {
     const router = await makeRouter();
     mergePosts([post({ id: 'x', cards: ['FAKEHAIRPEP'], text: 'GM FAKEHAIRPEP is underrated', postedAt: fresh() })], Date.now());
@@ -645,5 +658,15 @@ describe('what a harvest searches (xAI bills X search per post fetched)', () => 
     const w = searchWindow(T, T - DAY);
     expect(xSearchTool(market, w)).toEqual({ type: 'x_search', from_date: '2026-09-28' });
     expect(xSearchTool(accounts, w)).toEqual({ type: 'x_search', from_date: '2026-09-28', allowed_x_handles: ['subterranean_1', 'scrillaventura', 'fakerares_xcp'] });
+  });
+});
+
+describe('the X switch (paused 2026-12-14)', () => {
+  it('is off unless X_HARVEST_ENABLED says true', () => {
+    expect(xHarvestOn({})).toBe(false);
+    expect(xHarvestOn({ X_HARVEST_ENABLED: 'false' })).toBe(false);
+    expect(xHarvestOn({ X_HARVEST_ENABLED: '' })).toBe(false);
+    expect(xHarvestOn({ X_HARVEST_ENABLED: 'true' })).toBe(true);
+    expect(xHarvestOn({ X_HARVEST_ENABLED: ' TRUE ' })).toBe(true);
   });
 });

@@ -403,6 +403,16 @@ function parseLinePosts(
 
 // ---------------------------------------------------------------- store
 
+/**
+ * The one switch for everything X: the paid harvest, the volunteered post, the
+ * post woven into a reply, and the "what are people saying on X?" digest.
+ * Off, the store is left alone on disk and nothing reads from it, so turning
+ * it back on picks up where it stopped. Paused 2026-12-14 by the owner.
+ */
+export function xHarvestOn(env: NodeJS.ProcessEnv = process.env): boolean {
+  return (env.X_HARVEST_ENABLED || '').trim().toLowerCase() === 'true';
+}
+
 function storePath(): string {
   return process.env.X_HARVEST_PATH || join(process.cwd(), 'src', 'data', 'x-harvest.json');
 }

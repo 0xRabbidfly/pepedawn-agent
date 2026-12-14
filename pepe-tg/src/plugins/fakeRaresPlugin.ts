@@ -41,7 +41,7 @@ import { sendReaction } from '../utils/reactions';
 import { loadPack, markStickerPosted, mayPostSticker, stickerConfig, stickerFor } from '../utils/stickers';
 import {
   noteRoom,
-  isXActivityQuestion, buildDigest, formatDigestForTelegram,
+  isXActivityQuestion, buildDigest, formatDigestForTelegram, xHarvestOn,
   type TelegramCard,
 } from '../utils/xHarvest';
 import { MemoryStorageService } from '../services/MemoryStorageService';
@@ -1156,7 +1156,9 @@ export const fakeRaresPlugin: Plugin = {
             }
           }
 
-          if (isXActivityQuestion(text) && !recentlyDigested(message.roomId?.toString() ?? '')) {
+          // With X paused the question goes to the normal reply path; the
+          // store on disk is stale from the moment harvesting stops.
+          if (xHarvestOn() && isXActivityQuestion(text) && !recentlyDigested(message.roomId?.toString() ?? '')) {
             const digest = buildDigest(3);
             const chatId = tgChatId;
             const sent = chatId

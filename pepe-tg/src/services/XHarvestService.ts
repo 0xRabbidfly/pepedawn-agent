@@ -19,7 +19,7 @@ import {
   harvestQueries, RAW_POSTS_RULE, DEFAULT_HARVEST_CONFIG, searchWindow, xSearchTool, type HarvestQuery,
   parseHarvestResponse, mergePosts, selectForVolunteer, markVolunteered, roomForChat,
   formatForTelegram, readXaiSpend, lastHarvestAt, recordHarvestRun, volunteerLead,
-  quietSlotOpen, lastVolunteeredAt, type HarvestedPost,
+  quietSlotOpen, lastVolunteeredAt, xHarvestOn, type HarvestedPost,
 } from '../utils/xHarvest';
 import {
   composeQuietOpener, escapeHtml, openerDue, openerGapMs, openerHooks, quietOpenersOn, readOpeners, recordOpener,
@@ -90,8 +90,7 @@ export class XHarvestService extends Service {
     // still come.
     this.openersOn = quietOpenersOn();
 
-    const flag = runtime.getSetting('X_HARVEST_ENABLED');
-    this.enabled = flag === true || flag === 'true';
+    this.enabled = xHarvestOn();
     if (this.enabled) {
       this.apiKey = (runtime.getSetting('XAI_API_KEY') as string) || process.env.XAI_API_KEY || '';
       if (!this.apiKey) {
