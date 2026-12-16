@@ -21488,5 +21488,33 @@
       "video": null,
       "url": "https://xcp.io/asset/TOPFLOORPEPE"
     }
+  },
+  {
+    "asset": "KEKTRA",
+    "series": 18,
+    "card": 44,
+    "ext": "gif",
+    "artist": "HNFT Pepe",
+    "artistSlug": "hnft",
+    "supply": null,
+    "issuance": "August 2026",
+    "imageUri": "https://raw.githubusercontent.com/fakerares/cdn/refs/heads/main/cards/18/44_KEKTRA.gif",
+    "issues": [
+      "no_supply",
+      "no_issuance"
+    ],
+    "issuanceCount": 69,
+    "release": {
+      "date": "2026-08-11",
+      "block": 961961,
+      "txHash": "3468cdcabe6cea9ee893a647d92a06de9162482561eb82e03ef139f2db1dcfce",
+      "issuer": "1hNcteiesYbJpaEQF8s74nHaQQ69h2N4j"
+    },
+    "directory": {
+      "image": "https://raw.githubusercontent.com/fakerares/cdn/refs/heads/main/cards/18/44_KEKTRA.gif",
+      "small": "https://raw.githubusercontent.com/fakerares/cdn/refs/heads/main/optimized/18/44_KEKTRA.webp",
+      "video": null,
+      "url": "https://xcp.io/asset/KEKTRA"
+    }
   }
 ]
